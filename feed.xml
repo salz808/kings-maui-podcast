@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>King&#x27;s Maui — Sermons</title>
+    <link>https://www.youtube.com/@mauikingscathedral</link>
+    <atom:link href="https://salz808.github.io/kings-maui-podcast/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Sunday morning, Sunday night, and Wednesday services from King&#x27;s Cathedral &amp; Chapels, Maui, Hawaii. Sermons from Pastor Josh Marocco, Dr. James Marocco, and the King&#x27;s Maui preaching team. Audio from the church&#x27;s YouTube channel.</description>
+    <language>en-us</language>
+    <copyright>King's Cathedral &amp; Chapels</copyright>
+    <lastBuildDate>Tue, 01 Dec 2026 00:21:56 +0000</lastBuildDate>
+    <itunes:author>King&#x27;s Cathedral &amp; Chapels — King&#x27;s Maui</itunes:author>
+    <itunes:summary>Sunday morning, Sunday night, and Wednesday services from King&#x27;s Cathedral &amp; Chapels, Maui, Hawaii. Sermons from Pastor Josh Marocco, Dr. James Marocco, and the King&#x27;s Maui preaching team. Audio from the church&#x27;s YouTube channel.</itunes:summary>
+    <itunes:owner>
+      <itunes:name>King&#x27;s Cathedral &amp; Chapels — King&#x27;s Maui</itunes:name>
+    </itunes:owner>
+    <itunes:image href="https://salz808.github.io/kings-maui-podcast/cover.jpg"/>
+    <itunes:category text="Religion &amp; Spirituality">
+      <itunes:category text="Christianity"/>
+    </itunes:category>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:type>episodic</itunes:type>
+
+  </channel>
+</rss>
