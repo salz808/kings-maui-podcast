@@ -43,6 +43,7 @@ print(f"meta.jsonl: {len(rows)} entries")
 EOF
 
   python3 generate_feed.py
+  rm -f episodes/*.webm
   echo "mp3 count: $(ls episodes/*.mp3 2>/dev/null | wc -l)"
 
   # Publish if this is a git repo with a remote.

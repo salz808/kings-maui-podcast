@@ -57,6 +57,20 @@ def pub_date(upload_date):
         return format_datetime(datetime.now(timezone.utc))
 
 
+def mp3_duration(path):
+    """Actual duration of the MP3 file via ffprobe (more accurate than the
+    video's declared duration, which can exceed the audio track)."""
+    try:
+        import subprocess
+        out = subprocess.run(
+            ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+             "-of", "csv=p=0", str(path)],
+            capture_output=True, text=True, timeout=30)
+        return float(out.stdout.strip())
+    except Exception:
+        return None
+
+
 def duration_str(seconds):
     seconds = int(seconds or 0)
     h, rem = divmod(seconds, 3600)
@@ -110,6 +124,9 @@ def main():
         size = os.path.getsize(f)
         thumb = best_thumb(d)
         desc = clean_desc(d)
+        dur = mp3_duration(f)
+        if dur is None:
+            dur = d.get("duration")
         item = f"""    <item>
       <title>{esc(title)}</title>
       <link>{url}</link>
@@ -117,7 +134,7 @@ def main():
       <pubDate>{pub_date(d.get("upload_date"))}</pubDate>
       <description>{esc(desc)}</description>
       <enclosure url="{enc_url}" length="{size}" type="audio/mpeg"/>
-      <itunes:duration>{duration_str(d.get("duration"))}</itunes:duration>
+      <itunes:duration>{duration_str(dur)}</itunes:duration>
       <itunes:explicit>false</itunes:explicit>"""
         if thumb:
             item += f'\n      <itunes:image href="{esc(thumb)}"/>'
@@ -158,8 +175,8 @@ def main():
         f'&mdash; {esc((d.get("upload_date") or "")[:4])}-'
         f'{esc((d.get("upload_date") or "")[4:6])}-'
         f'{esc((d.get("upload_date") or "")[6:8])} '
-        f'({duration_str(d.get("duration"))})</li>'
-        for d, _ in eps
+        f'({duration_str(mp3_duration(f) or d.get("duration"))})</li>'
+        for d, f in eps
     )
     index = f"""<!DOCTYPE html>
 <html lang="en">
